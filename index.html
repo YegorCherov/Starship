@@ -3931,7 +3931,7 @@ function approachFor(isBooster){
     10.2-4.8*step(0,4.9)+2.7*step(5,8.9)-8.1*step(9.2,14.25):
     84-86.4*step(.18,4.48)+6.9*step(4.48,7.55)+1.5*step(7.6,9.4)-6*step(9.5,14.05);
   const lean=isBooster?2.65*(1-step(.2,11.4)):-.92*step(.45,3.2)*(1-step(5,11.9));
-  const rot=rotationFor(deg(pitch));
+  const rot=new T.Quaternion().setFromAxisAngle(V(0,0,1),deg(pitch));
   rot.premultiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),deg(lean)));
   const axis=yAxis.clone().applyQuaternion(rot);
   const thrust=isBooster?
