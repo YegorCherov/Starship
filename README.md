@@ -14,6 +14,8 @@ Press **G** or choose **Explore Earth** in the camera menu. Keys **1–7** jump 
 
 [![Starbase simulation preview](Starbase-Preview.jpg)](https://yegorcherov.github.io/Starship/)
 
-The simulation runs from a single `index.html` file with embedded models and scripts. Download it and open it in a browser with WebGL 2 to run offline. Model credits are included in the simulation.
+For offline use, save [Starbase.html](https://yegorcherov.github.io/Starship/Starbase.html) and open it in a browser with WebGL 2. This standalone edition includes the models, scripts, credits and all 122 webcast clips.
+
+The hosted edition uses `index.html` and `assets/`. It loads compressed models in parallel and requests recordings only when sound is enabled. Workers prepare geometry, textures, geography and flight predictions. The renderer compiles upcoming camera views in small batches during playback. Serve the repository over HTTP to run this edition locally.
 
 GitHub Pages publishes the root of `main` automatically.
