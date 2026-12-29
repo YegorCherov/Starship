@@ -4,6 +4,12 @@
 
 Explore Starbase, follow the flight timeline, and switch between camera views. Drag to orbit, right-drag to pan, and scroll to zoom. Press **Space** to play or pause.
 
+Choose **Lunar Starship** or **Mars Starship** in the mission archive to begin at orbit matching. Use **Fueling** for the launch and booster recovery, **Refuel** for the transfer between spacecraft, **Orbit** for a full revolution at the destination, or **Land** for the final approach. Direct links: `#moon`, `#mars`, `#moon-landing`, `#mars-landing`. **Trajectory** shows the calculated flight path; planets are enlarged during transit.
+
+These are guided concept flights with compressed playback. They use a planar patched-conic trajectory, idealized orbit-matching impulses, finite burns, a moving depot, propellant mass transfer, and a sprung landing gear model. Mars adds lift and drag in a rotating exponential atmosphere. Tank capacities, thrust, vehicle mass and landing sites are illustrative. Terrain is procedural.
+
+Both landers adapt [SpaceX Starship Crew by clarence365](https://sketchfab.com/3d-models/spacex-starship-crew-f8f06c984ce64490946d96f57f1ff56e) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with remapped materials, new landing hardware and propulsion. Orbital imagery: [NASA SVS CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/) and [NASA Mars 3D model](https://science.nasa.gov/resource/planet-mars-3d-model/).
+
 Choose **Flight 4** to follow both stages onto the water, or **Flight 16** for the two tower catches. Select **Glide** to watch the ship approach, flip and brake. The water landing replays use a simulated Gulf recovery zone within sight of Starbase. The mission facts describe the original destinations.
 
 Turn on the **speaker** to hear original SpaceX flight highlights. Open **Mission facts (I) → Webcast highlights** to jump to a clip. Adjust the webcast volume separately in **Scene settings**. The clips work offline and follow the timeline when you pause, seek or change speed.
