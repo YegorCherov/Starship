@@ -356,6 +356,51 @@ body.inGlobe #hud,body.inGlobe #feedLine,body.inGlobe #shipFeed,body.inGlobe #bo
  .deep #stageTag{font-size:9px;letter-spacing:.05em}
 }
 @media(max-height:480px){#instrument{top:53px}#burnText{display:none}}
+
+#supplies{position:absolute;top:calc(var(--track) * -1 + 100% - 214px);left:var(--mx);pointer-events:auto;display:flex;gap:4px}
+#supplies[hidden],#supplyBars[hidden]{display:none}
+#supplies button{border:1px solid #91b3d260;font:11px var(--mono);min-height:25px;min-width:26px;border-radius:5px;background:#0817247f}
+#supplies .current,#supplies button:hover{background:#baf0ff;color:#071c2b}
+#supplies .done{color:#91e7fc;border-color:#65d7ee80}
+#supplyBars{width:140px;margin:10px 0}
+#supplyBars div{font:11px var(--mono);margin:8px 0}
+#supplyBars span{float:right}
+#supplyBars i{height:4px;display:block;margin-top:5px;background:linear-gradient(90deg,var(--a) var(--loaded),#93a9bd55 var(--loaded))}
+#supplyBars:not([hidden]) ~ *,.deep #instrument:has(#supplyBars:not([hidden])) #tank{display:none}
+@media(max-height:780px){#instrument:has(#supplyBars:not([hidden])) dl div{margin:5px 0}}
+@media(max-width:1100px),(max-height:625px){
+ #supplies{top:auto;bottom:calc(var(--track) + 161px);gap:3px}
+ #supplies button{min-width:22px;padding:0 3px;font-size:10px}
+ #supplyBars{display:none}
+}
+@media(max-width:640px){
+ #supplies{bottom:calc(var(--track) + 142px)}
+ #supplies button{min-width:21px}
+ #hud:has(#feeds:not([hidden]) #shipFeed:not([hidden])) #instrument{top:148px}
+}
+
+.deep .cams{bottom:132px}
+.deep #rail.dense .stop small{font-size:clamp(8px,.68vw,12px)}
+.deep #rail.dense .stop{width:3.22vw}
+.deep #rail.dense .stopText svg{width:16px;height:16px}
+@media(max-width:700px){
+ #supplies{bottom:auto;top:188px;left:50%;transform:translateX(-50%);white-space:nowrap}
+ #supplies button{padding:0 4px}
+ .deep .cams{bottom:121px}
+ .deep #rail.dense .stopText svg{width:10px;height:10px}
+}
+@media(max-height:530px){#supplies{display:none}}
+
+#approachGraph{position:absolute;left:50%;top:calc(4vh + 65px);transform:translateX(-50%);width:min(27vw,342px);background:#04111ad6;border:1px solid #9fc4d631;border-radius:8px;padding:6px}
+#approachGraph svg{display:block;width:100%;font:10px var(--mono);fill:#d8e8f2}
+#tankerHeight{fill:#ffd291}
+@media(max-width:900px),(max-height:590px){#approachGraph{display:none}}
+
+#approachGraph{top:calc(4vh + 105px);width:min(26vw,300px);z-index:3}
+#approachGraph svg{height:auto!important;aspect-ratio:286/78;stroke:none;max-width:none}
+#approachGraph svg text{fill:#d8e8f2;stroke:none}
+#approachGraph svg #tankerHeight{fill:#ffd291}
+@media(min-width:901px){body.joining .cams{top:auto;bottom:calc(100vh - 4vh - 131px - var(--track) - clamp(45px,6.2vh,69px))}body.joining #views{top:46px;bottom:auto}#supplies{gap:3px}#supplies button{min-width:22px;padding:0 4px}}
 </style><!-- Three.js and KUKA Quantec
 The MIT License
 
@@ -2668,7 +2713,7 @@ function testArticle(parent,m){
 
 function archiveCore(parent,rev){
  const h=rev===0?69.13:72.11;
- const root=archiveRoot(parent,'Super Heavy · Raptor 2',h,true);
+ const root=archiveRoot(parent,'Super Heavy Â· Raptor 2',h,true);
  const rig=archiveMoving.get(root),k=new Kit(rig.body);
  museumPart(rig.body,'Heavy');fitMotors(root,archiveExits.booster);
  for(const side of [-1,1]){
@@ -2744,7 +2789,7 @@ function lunarVehicle(parent,mars=false){
  k.c(archivePaint.Inox,0,51.45,0,1.1,.18);
  k.c(archivePaint.Gunmetal,0,51.72,0,.95,.32);
  k.c(archivePaint.Inox,0,51.99,0,.85,.22);
- k.done();lunarFeet(root,0);return root
+ k.done();transferPort(root,-1);lunarFeet(root,0);return root
 }
 function lunarFeet(root,t,compression=0){
  const rig=archiveMoving.get(root);
@@ -3659,25 +3704,25 @@ const historyRecords=[
  ['SN15','05 MAY 2021','Controlled landing','high','The upgraded prototype climbed to about 10 kilometers, pitched over, descended on four flaps and relit its engines for a successful landing.'],
 
  ...[
- ['20 APR 2023','First integrated test','Ship 24 · Booster 7','The first full stack cleared the tower. Engine losses and a loss of attitude control ended the flight before stage separation.'],
- ['18 NOV 2023','First hot staging','Ship 25 · Booster 9','The upper stage lit its engines while still connected to the booster. Super Heavy was lost during boostback. The ship reached space before flight termination.'],
- ['14 MAR 2024','Propellant transfer test','Ship 28 · Booster 10','The payload door cycled and cryogenic propellant moved between tanks on one ship. Contact was lost on atmospheric entry.'],
- ['06 JUN 2024','Two splashdowns','Ship 29 · Booster 11','Super Heavy made a soft water landing. The ship survived severe flap damage during entry and completed a landing burn over the Indian Ocean.'],
- ['13 OCT 2024','First booster catch','Ship 30 · Booster 12','The returning booster flew into the tower arms for the first time. The ship completed a controlled splashdown in the Indian Ocean.'],
- ['19 NOV 2024','Raptor relight','Ship 31 · Booster 13','The catch was waived off and Super Heavy diverted to the Gulf. The ship demonstrated an engine restart in space before returning to water.'],
- ['16 JAN 2025','Second-generation ship','Ship 33 · Booster 14','The tower caught Super Heavy a second time. The redesigned upper stage was lost during ascent, about eight and a half minutes after launch.'],
- ['06 MAR 2025','Third booster catch','Ship 34 · Booster 15','The returning booster was caught. An energetic event in the aft compartment interrupted the upper-stage ascent burn.'],
- ['27 MAY 2025','Booster reflight','Ship 35 · Booster 14','The first reused Super Heavy completed ascent. It was lost during landing. An attitude-control problem prevented the ship from completing its planned return.'],
- ['26 AUG 2025','Payload demonstration','Ship 37 · Booster 16','The ship released eight Starlink simulators and restarted a Raptor in space. Both stages completed controlled water landings.'],
- ['13 OCT 2025','Final V2 mission','Ship 38 · Booster 15','The last second-generation ship deployed eight test payloads. It tested a banking maneuver before its Indian Ocean landing.'],
- ['22 MAY 2026','V3 debut','Starship V3 · Super Heavy V3','Pad 2 and Raptor 3 made their flight debut. Despite a vacuum engine loss, the ship reached its intended trajectory and splashed down on two engines.'],
- ['24 JUL 2026','Heat shield recovery','Starship V3 · Super Heavy V3','The second V3 vehicle demonstrated deployment and an engine restart. Its soft splashdown allowed the heat shield to be seen intact in the Indian Ocean.'],
- ['28 SEP 2026','First orbital delivery','Starship V3 · Super Heavy V3','The first orbital Starship released 26 Starlink V3 satellites. A shortened flight ended with a controlled splashdown in the North Pacific.'],
- ['13 NOV 2026','First ship catch','Starship V3 · Super Heavy V3','After delivering 26 satellites and spending over 20 hours in space, the ship returned to Texas. Tower arms caught the upper stage for the first time.'],
- ['21 DEC 2026','Full recovery','Starship V3 · Super Heavy V3','Super Heavy returned to Tower 2. Starship delivered 24 Starlink V3 satellites, completed 19 orbits in about 30 hours and returned to the arms on December 22. Both stages were recovered.']
+ ['20 APR 2023','First integrated test','Ship 24 Â· Booster 7','The first full stack cleared the tower. Engine losses and a loss of attitude control ended the flight before stage separation.'],
+ ['18 NOV 2023','First hot staging','Ship 25 Â· Booster 9','The upper stage lit its engines while still connected to the booster. Super Heavy was lost during boostback. The ship reached space before flight termination.'],
+ ['14 MAR 2024','Propellant transfer test','Ship 28 Â· Booster 10','The payload door cycled and cryogenic propellant moved between tanks on one ship. Contact was lost on atmospheric entry.'],
+ ['06 JUN 2024','Two splashdowns','Ship 29 Â· Booster 11','Super Heavy made a soft water landing. The ship survived severe flap damage during entry and completed a landing burn over the Indian Ocean.'],
+ ['13 OCT 2024','First booster catch','Ship 30 Â· Booster 12','The returning booster flew into the tower arms for the first time. The ship completed a controlled splashdown in the Indian Ocean.'],
+ ['19 NOV 2024','Raptor relight','Ship 31 Â· Booster 13','The catch was waived off and Super Heavy diverted to the Gulf. The ship demonstrated an engine restart in space before returning to water.'],
+ ['16 JAN 2025','Second-generation ship','Ship 33 Â· Booster 14','The tower caught Super Heavy a second time. The redesigned upper stage was lost during ascent, about eight and a half minutes after launch.'],
+ ['06 MAR 2025','Third booster catch','Ship 34 Â· Booster 15','The returning booster was caught. An energetic event in the aft compartment interrupted the upper-stage ascent burn.'],
+ ['27 MAY 2025','Booster reflight','Ship 35 Â· Booster 14','The first reused Super Heavy completed ascent. It was lost during landing. An attitude-control problem prevented the ship from completing its planned return.'],
+ ['26 AUG 2025','Payload demonstration','Ship 37 Â· Booster 16','The ship released eight Starlink simulators and restarted a Raptor in space. Both stages completed controlled water landings.'],
+ ['13 OCT 2025','Final V2 mission','Ship 38 Â· Booster 15','The last second-generation ship deployed eight test payloads. It tested a banking maneuver before its Indian Ocean landing.'],
+ ['22 MAY 2026','V3 debut','Starship V3 Â· Super Heavy V3','Pad 2 and Raptor 3 made their flight debut. Despite a vacuum engine loss, the ship reached its intended trajectory and splashed down on two engines.'],
+ ['24 JUL 2026','Heat shield recovery','Starship V3 Â· Super Heavy V3','The second V3 vehicle demonstrated deployment and an engine restart. Its soft splashdown allowed the heat shield to be seen intact in the Indian Ocean.'],
+ ['28 SEP 2026','First orbital delivery','Starship V3 Â· Super Heavy V3','The first orbital Starship released 26 Starlink V3 satellites. A shortened flight ended with a controlled splashdown in the North Pacific.'],
+ ['13 NOV 2026','First ship catch','Starship V3 Â· Super Heavy V3','After delivering 26 satellites and spending over 20 hours in space, the ship returned to Texas. Tower arms caught the upper stage for the first time.'],
+ ['21 DEC 2026','Full recovery','Starship V3 Â· Super Heavy V3','Super Heavy returned to Tower 2. Starship delivered 24 Starlink V3 satellites, completed 19 orbits in about 30 hours and returned to the arms on December 22. Both stages were recovered.']
  ].map(([date,focus,vehicle,story],j)=>['Flight '+(j+1),date,focus,'stack',story,vehicle]),
- ['Lunar Starship','MISSION CONCEPT','Human Landing System','lunar','A crew lander meets a propellant depot above Earth, crosses the lunar sphere of influence and brakes into a low orbit. Twelve high-mounted engines take over for the final descent.','Starship HLS'],
- ['Mars Starship','MISSION CONCEPT','Mars surface expedition','mars','A shielded crew ship refills in Earth orbit and leaves for Mars. After a capture burn and one complete orbit, it enters the atmosphere, turns engines first and lands on a rocky plain.','Starship · Mars'],
+ ['Lunar Starship','MISSION CONCEPT','Human Landing System','lunar','A crew lander launches, receives six Starship tanker deliveries in Earth orbit and brakes into low lunar orbit. Twelve high-mounted engines take over for the final descent.','Starship HLS'],
+ ['Mars Starship','MISSION CONCEPT','Mars surface expedition','mars','A shielded crew ship launches, receives eleven Starship tanker deliveries in Earth orbit and leaves for Mars. After a capture burn and one complete orbit, it enters the atmosphere, turns engines first and lands on a rocky plain.','Starship Â· Mars'],
  ['Flight Operations','FUTURE CONCEPT','Rapid reuse','fleet','A possible future Starbase, with vehicles at multiple pads and recovered stages entering another cycle of inspection and preparation.','Reusable fleet']
 ].map(([name,date,focus,type,story,vehicle],i)=>{
  let no=i-7,full=i>=8,concept=i>=24,version=no<7?1:no<12?2:3;
@@ -3692,19 +3737,19 @@ let record=historyRecords[23],station='pad',phase=0,progress=0,table=[],speed=1,
 const meta={
  weld:['Welding','Ring welding','Starfactory','A flat coil becomes a nine-meter-diameter ring. The seam is welded under shielding gas, inspected, then aligned with the next ring.','rings',9],
  bay:['Assembly','Vertical assembly','Mega Bay','Barrel sections meet the tank dome. The bridge crane lifts from above while work platforms give technicians access to the circumferential joint.','factory',10],
- roll:['Transport','Rollout','Boca Chica · Highway 4','Self-propelled modular transporters carry the stage upright between the build site and launch complex. The route is compressed here.','truck',12],
+ roll:['Transport','Rollout','Boca Chica Â· Highway 4','Self-propelled modular transporters carry the stage upright between the build site and launch complex. The route is compressed here.','truck',12],
  stack:['Stacking','Ship lift','Launch tower','The tower carriage raises the ship. The arms swing it over the booster and lower it onto the interface between the stages.','tower',10],
  pad:['Fueling','Final countdown','Orbital launch mount','Separate lines fill the tanks with liquid oxygen and methane. Thermal contraction, frost and venting precede the quick-disconnect release.','drop',10],
- lift:['Launch','Liftoff','Starbase · Texas','The flame diverter and water systems protect the mount. As thrust exceeds vehicle weight, the stack clears the tower and starts to pitch downrange.','rocket',9],
+ lift:['Launch','Liftoff','Starbase Â· Texas','The flame diverter and water systems protect the mount. As thrust exceeds vehicle weight, the stack clears the tower and starts to pitch downrange.','rocket',9],
  hop:['Test hop','Low-altitude hop','Suborbital pad','A short, powered translation tests the thrust vector control system and the landing gear.','rocket',11],
  flip:['Descent','Belly flop','Boca Chica','Two forward and two aft flaps balance the ship during descent. The landing flip points the engines down for the final burn.','rocket',8],
  sep:['Staging','Hot staging','Upper atmosphere','Most booster engines shut down before the ship ignites. Exhaust flows out through openings at the top of Super Heavy while the two vehicles separate.','split',10],
- catchB:['Booster','Booster catch','Starbase · Tower','Super Heavy brakes under Raptor power. The return arms move in under the catch fittings as the booster settles onto the carriage.','tower',10],
+ catchB:['Booster','Booster catch','Starbase Â· Tower','Super Heavy brakes under Raptor power. The return arms move in under the catch fittings as the booster settles onto the carriage.','tower',10],
  coast:['Coast','Spaceflight','Suborbital coast','The ship coasts above the atmosphere. A suborbital trajectory returns to Earth without completing a revolution.','orbit',10],
  deploy:['Payload','Payload deployment','Payload bay','A mechanism pushes flat satellites through the narrow slot below the nose, releasing one payload after another into space.','sat',14],
  orbit:['Orbit','Orbital coast','Low Earth orbit','The ship reorients for the deorbit burn after its orbital coast. A single sea-level Raptor slows the ship enough to reenter the atmosphere.','orbit',9],
  entry:['Entry','Atmospheric entry','Earth return','The windward ceramic tiles face the airflow. The flaps adjust the angle of attack as the ship dissipates its speed in the upper atmosphere.','comet',9],
- catchS:['Recovery','Ship catch','Starbase · Tower 2','Three Raptors flip the ship past vertical. Two brake the sideways approach, then one steadies the ship as the arms take its weight.','tower',11],
+ catchS:['Recovery','Ship catch','Starbase Â· Tower 2','Three Raptors flip the ship past vertical. Two brake the sideways approach, then one steadies the ship as the arms take its weight.','tower',11],
  return:['Landing','Final descent','Landing pad','A final engine burn arrests descent just before the landing legs touch the pad.','view',9],
  sea:['Ocean','Ship splashdown','Gulf off Starbase','The ship flips upright and brakes over open water. For this replay the recovery zone is just offshore, within sight of Starbase.','drop',21],
  fail:['Outcome','End of flight','Flight test','The test ended before a controlled return. The outcome and the point in the flight vary by mission.','info',8],
@@ -3724,14 +3769,18 @@ Object.assign(meta,{
 Object.assign(meta,{catchB:['Booster','Booster catch','Launch tower','Super Heavy brakes offshore, steers between the arms and settles onto the rails by its two catch fittings.','tower',27],catchS:['Catch','Ship catch','Tower 2','Three Raptors flip the ship upright. Two engines cut out in succession as the arms close beneath the catch fittings.','tower',20]});
 for(let [k,d] of Object.entries({weld:13,bay:14,roll:19,stack:23,pad:16,lift:58,sep:12,deploy:33,orbit:80,entry:35,coast:37,flip:13,return:12,turn:19}))meta[k][5]=d;
 meta.sep[5]=13;
-const expeditionStages=['match','dock','refuel','depart','transfer','capture','arrival','lower','descent','landing'];
+const expeditionStages=['raise','tanker','match','dock','refuel','undock','campaign','depart','transfer','capture','arrival','lower','descent','landing'];
 const distant=m=>m?.type==='lunar'||m?.type==='mars';
 const farView=()=>distant(record)&&expeditionStages.includes(station);
 Object.assign(meta,{
- match:['Match','Orbit matching','Earth orbit','An elliptical transfer raises the ship from its insertion orbit to the depot. A second impulse matches orbital speed just behind the docking port.','orbit',18],
- dock:['Dock','Final approach','Earth orbit','Thrusters close the gap along the direction of flight. Capture requires low relative speed and lateral alignment.','split',24],
- refuel:['Refuel','Cryogenic transfer','Earth orbit','The depot transfers liquid oxygen and methane through the sealed port. The pumps ramp up after line chilldown and stop at tank capacity.','drop',21],
- depart:['Depart','Departure burn','Earth departure','The lander backs away, clears the depot and accelerates along its orbit until it reaches the required transfer energy.','rocket',20],
+ raise:['Raise','Parking orbit','Earth orbit','The lander raises its apogee from 221 to 400 km and circularizes. A tanker waits at Starbase for the next launch window.','orbit',25],
+ tanker:['Tanker','Tanker launch','Starbase and Earth orbit','Watch the lander stay in orbit while a second Super Heavy lifts a tanker Starship into the same orbital plane. The tanker enters a lower, faster orbit.','rocket',43],
+ match:['Match','Orbit matching','Earth orbit','The tanker overtakes the lander from behind. A prograde impulse raises apogee. At apogee the tanker matches angular speed, 320 m aft and 68 m below the lander.','orbit',26],
+ dock:['Dock','Side docking','Earth orbit','The tanker nulls along-track drift at a hold point 46 m below the lander, then closes radially. Both Starships face forward as the side ports latch.','split',30],
+ refuel:['Refuel','Ship-to-ship transfer','Earth orbit','After line chilldown, methane and oxygen move from the tanker to the lander. Each kilogram added is removed from the tanker, which keeps its return reserve.','drop',16],
+ undock:['Release','Tanker separation','Earth orbit','After the valves close, the tanker releases the side latches and backs clear using its thrusters. The lander holds its parking orbit.','split',9],
+ campaign:['Resupply','Tanker flights','Earth orbit','Successive Starships launch into the plane at the next available windows. Each catches up, docks, transfers its own load and undocks. Select a tanker number to follow any pass.','drop',92],
+ depart:['Depart','Departure burn','Earth departure','Once the final tanker clears the flight path, the lander accelerates prograde until it reaches the required transfer energy.','rocket',20],
  transfer:['Transit','Transfer coast','Transfer orbit','The coast follows a Kepler ellipse. The departure is timed so the destination reaches the encounter point with the lander.','orbit',25],
  capture:['Capture','Orbit insertion','Approach','Gravity increases the arrival speed. A retrograde burn removes excess energy, followed by a small correction into a circular orbit.','comet',19],
  arrival:['Orbit','Low orbit','Low orbit','One full revolution precedes the deorbit burn. The surface rotates beneath the orbital plane.','orbit',19],
@@ -3769,7 +3818,7 @@ const timing={
 
 const interp=(a,v)=>{const b=clamp(v)*(a.length-1),j=floor(b);return mix(a[j],a[min(a.length-1,j+1)],b-j)};
 const pad2=x=>String(floor(x)).padStart(2,'0');
-function hms(n){let s=Math.round(abs(n));return 'T'+(n<0?'−':'+')+pad2(s/3600)+':'+pad2(s%3600/60)+':'+pad2(s%60)}
+function hms(n){let s=Math.round(abs(n));return 'T'+(n<0?'âˆ’':'+')+pad2(s/3600)+':'+pad2(s%3600/60)+':'+pad2(s%60)}
 
 const systems=group();
 const darkblue=mat(0x0c3356),chrome=mat(0x92a4af),tarmac=mat(0x5e656b,{map:wash});
@@ -4239,7 +4288,7 @@ function mountEngines(root,ship,bells,ratio){
  drives.set(root,list);
  return list
 }
-function burnEpoch(){
+function burnEpoch(){if(activeTankerPose)return activeTankerPose;
  return record.full&&!showTrack&&physicsStages.has(station)?epochState():null
 }
 // Flight 16: a failed centre relight left an inner-ring engine in the
@@ -4399,7 +4448,7 @@ function engineCluster(parent){
 }
 const groundJet=engineCluster(scene),bJet=engineCluster(space),sJet=engineCluster(space);
 
-function exitSet(ship){return historicBells(ship)}
+function exitSet(ship){return activeTankerPose&&ship?shipBells:historicBells(ship)}
 function jetCount(st,ship){
  if(!st)return 0;
  if(ship)return st.shipThrust>.015?st.shipEngines:0;
@@ -5635,8 +5684,8 @@ function epochState(k=station,p=phase,m=record){
  }
  return framePose
 }
-function samplePose(k,p,m){
- const run=missionFor(m),sec=met(k,p,m),h=m.no===1?69.13:m.version===3?71.4:72.11;
+function samplePose(k,p,m,seconds){
+ const run=missionFor(m),sec=seconds??met(k,p,m),h=m.no===1?69.13:m.version===3?71.4:72.11;
  if(k==='fail'&&run.loss)return lossState(run,m,p,sec,h);
  run.advanceTo(sec);
  const {startB:booster,startS:ship,bounds,spin}=run;
@@ -5692,9 +5741,9 @@ function orbitalPlan(m){
  // the flight plane. Construct the corresponding inclined ground track.
  const angle=spin*endTime;
  const sweep=Math.sign(sin(angle))*Math.acos(clamp((cos(angle)-U.y**2)/(1-U.y**2),-1,1));
- const spinRate=(TAU*Math.round((angle-sweep)/TAU)+sweep)/endTime;
+ const spinRate=distant(m)?spin:(TAU*Math.round((angle-sweep)/TAU)+sweep)/endTime;
  const nextPad=U.clone().applyAxisAngle(yAxis,sweep);
- const normal=U.clone().cross(nextPad).normalize();
+ const normal=U.clone().cross(distant(m)?east0:nextPad).normalize();
  if(normal.clone().cross(U).dot(east0)<0)normal.negate();
  const tangent=normal.clone().cross(U).normalize();
  const endTurn=circuits+angle/TAU;
@@ -5780,8 +5829,8 @@ function orbitPath(){
 }
 
 
-function mountPose(s,b){
- const v=epochState(),B=['catchB','splashB','fall','insert'].includes(v.k),launch=v.k==='lift';
+function mountPose(s,b,override){
+ const v=override||epochState(),B=['catchB','splashB','fall','insert'].includes(v.k),launch=v.k==='lift';
  const offset=s.position.y,spin=B?v.qb:v.qs;
  b.visible=B||launch;s.visible=!B;
  b.quaternion.copy(v.qb);b.position.copy(v.bPos);
@@ -6016,7 +6065,7 @@ function orbitView(v,B,c,aspect,t){
  const {sec,alt,qs,qb,axisS,axisB,late,k,p}=v;
  const height=B?v.boost:alt;
  for(const [s,b] of orbitalFleet){s.visible=false;b.visible=false}
- const [s,b]=orbitalFleet[record.type==='mars'?5:record.type==='lunar'?3:record.no===1?4:record.version-1];
+ const [s,b]=orbitalFleet[v.tanker?2:record.type==='mars'?5:record.type==='lunar'?3:record.no===1?4:record.version-1];
  orbitBody.visible=true;
  orbitBody.rotation.set(0,0,0);luna.visible=earthRoute.visible=false;
  s.visible=!B;b.visible=B||sec<=orbitBoundary;
@@ -6277,10 +6326,10 @@ function breakupView(v){
  }
 }
 
-function direct(t,dt){
+function direct(t,dt,supplyPose=null){if(launchShip)launchShip.visible=false;
  oceanWake.visible=false;
- const key=station,p=phase,g=ease(p),m=record,id=m.i;let reach=carrierRadius; const pinH=shipSupport(m);
- const rig=activeRig(),{s,b,h}=rig;
+ const key=supplyPose?.k??station,p=supplyPose?.p??phase,g=ease(p),m=record,id=m.i;let reach=carrierRadius; const pinH=shipSupport(m);
+ const rig=supplyPose?stackForTanker():activeRig(),{s,b,h}=rig;
  let targetH=m.full?seatY+h:id===0?.39:3.45;
  const offsite=key==='weld'||key==='bay'||key==='roll'||key==='turn';
  installation.visible=!m.full&&id!==0;archivePad.visible=!m.full;archiveLegs(s,0);
@@ -6363,7 +6412,7 @@ function direct(t,dt){
  arm=56;gap=.35+.27*S(.21,.54,p);swing=S(.65,.97,p);
  fire=S(.977,1,p);fog=fire*.75;plumePos.copy(b?b.position:s.position)
  }else if(m.full&&['lift','fall','catchB','splashB','insert','entry','glide','catchS','sea'].includes(key)){
- const contact=mountPose(s,b);
+ const contact=mountPose(s,b,supplyPose);
  arm=contact.arm;gap=contact.open;reach=contact.reach;swing=1;
  plumePos.copy(contact.pos);fire=contact.power;fog=contact.fog;
  const center=s.visible?s.position:b.position;
@@ -6558,11 +6607,11 @@ function setTab(i){
 }
 $('missionMode').onclick=()=>setTab(0);
 $('programMode').onclick=()=>{stopRun();setTab(1)};
-$('trackMode').onclick=()=>{stopRun();setTab(2);if(distant(record)&&!farView())startAt('match',.3);else if(station==='pad'||station==='weld')startAt(record.full?(table.includes('orbit')?'orbit':table.includes('sep')?'sep':'lift'):table.includes('hop')?'hop':'lift',.16)};
+$('trackMode').onclick=()=>{stopRun();setTab(2);if(distant(record)&&!farView())startAt('raise',.15);else if(station==='pad'||station==='weld')startAt(record.full?(table.includes('orbit')?'orbit':table.includes('sep')?'sep':'lift'):table.includes('hop')?'hop':'lift',.16)};
 historyRecords.forEach((r,i)=>{
  const b=document.createElement('button');
  b.innerHTML=ico(r.concept?'moon':r.full?'tower':'rocket')+'<span><b>'+r.name+'</b><small>'+r.focus+'</small></span><em>'+r.date+'</em>';
- b.onclick=()=>{stopRun();setTab(0);choose(i,distant(r)?'match':'pad',0);play(true)};$('archive').append(b)
+ b.onclick=()=>{stopRun();setTab(0);choose(i,'pad',0);play(true)};$('archive').append(b)
 });
 const major=[0,7,8,12,18,23,24,25,26];
 let railStops=[],ticks=[],lastProgress=-1;
@@ -6590,8 +6639,8 @@ function moveSlider(){
  const n=historyMode?historyRecords.length-1:table.length-1,pos=historyMode?archPos:min(progress,n),pct=pos*100/n;
  if(abs(pct-lastProgress)<.009)return;lastProgress=pct;
  $('handle').style.left=$('fill').style.width=pct+'%';$('tip').style.left=clamp(pct,7,93)+'%';
- $('tip').textContent=historyMode?record.name+' · '+record.date:meta[station][1];
- rail.setAttribute('aria-valuenow',pos.toFixed(2));rail.setAttribute('aria-valuetext',record.name+' · '+meta[station][1]);
+ $('tip').textContent=historyMode?record.name+' Â· '+record.date:meta[station][1];
+ rail.setAttribute('aria-valuenow',pos.toFixed(2));rail.setAttribute('aria-valuetext',record.name+' Â· '+meta[station][1]);
  ticks.forEach((a,i)=>a.classList.toggle('past',i/(ticks.length-1)<=pct*.01));
  railStops.forEach((a,i)=>{a.classList.toggle('past',i<=pos);a.classList.toggle('active',i===(historyMode?record.i:floor(progress)))})
 }
@@ -6603,7 +6652,7 @@ function describe(){
  if(!m.full&&station==='bay')site='High Bay';
  if(m.ocean&&station==='glide')site='Gulf off Starbase';
  if(station==='deploy'&&m.no<14)site='Suborbital coast';
- if(station==='catchB')site='Starbase · Tower '+(m.no===16?'2':'1');
+ if(station==='catchB')site='Starbase Â· Tower '+(m.no===16?'2':'1');
  if(station==='fail'&&m.full)site=({1:'Gulf of Mexico',2:'Upper atmosphere',3:'Indian Ocean',7:'Atlantic Ocean',8:'Atlantic Ocean',9:'Indian Ocean'})[m.no]||'Flight test';
  if(station==='orbit'&&m.no===14)site='Orbital flight';
  if(station==='sep'&&m.no===1)site='Ascent';
@@ -6618,9 +6667,9 @@ function describe(){
  $('stageTag').textContent='SEQ '+pad2(table.indexOf(station)+1)+' / '+pad2(table.length);
  $('stageLabel').textContent=onFlightClock()?'Mission time':'Sequence time';
  const info=m.concept?'Illustrative concept':m.full?'Flight test record':'Prototype archive';
- $('facts').innerHTML='<div class="legend"><span class="overline">'+info+'</span><button id="closeFact" aria-label="Close">'+ico('x')+'</button></div><h2>'+m.name+' · '+m.focus+'</h2><p>'+m.story+'</p><div class="row">'+event+'<b>'+site+'</b></div><p>'+a[3]+'</p><div class="row">Vehicle<b>'+m.vehicle+'</b></div><div class="row">Date<b>'+m.date+'</b></div><p style="font-size:11px;color:#abc3d1">Illustrative reconstruction · Compressed time and geography. '+(onFlightClock()?'The clock follows the simulated trajectory.':'Sequence time is animation time.')+(m.ocean?' The replay brings the ship back to the Gulf near Starbase.':'')+'</p>'+
+ $('facts').innerHTML='<div class="legend"><span class="overline">'+info+'</span><button id="closeFact" aria-label="Close">'+ico('x')+'</button></div><h2>'+m.name+' Â· '+m.focus+'</h2><p>'+m.story+'</p><div class="row">'+event+'<b>'+site+'</b></div><p>'+a[3]+'</p><div class="row">Vehicle<b>'+m.vehicle+'</b></div><div class="row">Date<b>'+m.date+'</b></div><p style="font-size:11px;color:#abc3d1">Illustrative reconstruction Â· Compressed time and geography. '+(onFlightClock()?'The clock follows the simulated trajectory.':'Sequence time is animation time.')+(m.ocean?' The replay brings the ship back to the Gulf near Starbase.':'')+'</p>'+
 
- (m.full&&!m.concept?'<a href="'+m.url+'" target="_blank" rel="noopener">SpaceX mission record ↗</a>':'')+
+ (m.full&&!m.concept?'<a href="'+m.url+'" target="_blank" rel="noopener">SpaceX mission record â†—</a>':'')+
  '<button id="launch" class="step active">'+ico('repeat')+'Replay this station</button><button class="step" id="whole">'+ico('play')+'Start with welding</button>';
  webcasts.addMenu();
  $('closeFact').onclick=()=>menus();
@@ -6642,7 +6691,7 @@ function telemetry(){
  if(clockRead!==v){clockRead=v;$('missionClock').textContent=v}
  if(station==='sea'||station==='splashB'){
   const landing=epochState().landing;
-  const label=landing.loaded?'SPLASHDOWN':Math.ceil(max(0,landing.clearance))+' M  ·  '+max(0,-landing.speed).toFixed(1)+' M/S ↓';
+  const label=landing.loaded?'SPLASHDOWN':Math.ceil(max(0,landing.clearance))+' M  Â·  '+max(0,-landing.speed).toFixed(1)+' M/S â†“';
   if($('stageTag').textContent!==label)$('stageTag').textContent=label
  }
 
@@ -6659,7 +6708,7 @@ function syncStage(force=false){
  progress=clamp(progress,0,table.length-.0001);
  const k=table[floor(progress)];phase=progress%1;
  if(force||k!==station){
- const carry=!force&&run&&physicsStages.has(station)&&physicsStages.has(k);
+ const carry=!force&&run&&(physicsStages.has(station)&&physicsStages.has(k)||distant(record)&&(farView()||station==='insert')&&expeditionStages.includes(k));
  station=k;describe();dirty=true;if(!carry)resetLens()
  }
  moveSlider()
@@ -7581,12 +7630,13 @@ renderField('relief',noiseKernel,1024,1024);
   const time=max(0,met()||0);
   place(orbCam,axes,r-R,time,false,orbitalPlan(record).spinRate*time);
  }
- function demo(alt,moon){
+ function demo(alt,moon,arrival=null){
   orbCam.near=.35;orbCam.far=16500000;orbCam.updateProjectionMatrix();
   flightData.nearSite.value=0;
-  const time=max(0,met()||0);
-  const pos=globeAt(farView()?voyage(record).sample(station,phase).a/TAU:.027+time/5520,time);
-  place(orbCam,frame(pos.radial,pos.east,pos.side),alt+orbCam.position.y*.001,time,false,sidereal*time,moon)
+  const time=max(0,arrival?.t??met()??0);
+  const pos=globeAt(arrival?arrival.a/TAU:.027+time/5520,time);
+  const spin=arrival?orbitalPlan(record).spinRate:sidereal;
+  place(orbCam,frame(pos.radial,pos.east,pos.side),alt+orbCam.position.y*.001,time,false,spin*time,moon)
  }
  function explore(lens,lat,lon,h,sunLat,sunLon){
   const vertical=geoAt(lat,lon,1);
@@ -7847,6 +7897,215 @@ function queueWarmup(){
 }
 
 
+// Shoot a finite two-burn intercept. The three free parameters are the
+// durations of ignition, coast and circularization. The launch epoch below
+// supplies the independent along-track boundary condition.
+function shootIntercept(earth,cut,arc,target,omega,ex){
+ const thrust=1960000,mu=earth.mu;
+ const burnTime=(mass,dv)=>mass*ex/thrust*(1-Math.exp(-dv/ex));
+ const start=burnTime(cut.m,arc.v1-cut.v);
+ const finish=burnTime(cut.m-thrust*start/ex,omega*target-arc.v2);
+ let args=[start,arc.dt-(start+finish)*.5,finish];
+ function propagate([first,coast,last],trace){
+  let r=earth.R+cut.h,v=cut.v,w=cut.w,a=0,m=cut.m,t=0;
+  const save=F=>trace?.push({t,r,v,w,a,m,F});
+  save(0);
+  function leg(span,F,step){
+   const count=Math.ceil(span/step),h=span/count;
+   for(let j=0;j<count;j++){
+    const half=h*.5,dm=h*F/ex;
+    const x=F/(m-.5*dm);
+    const rw=r+half*w,vw=v+half*(x-w*v/r),ww=w+half*(v*v-mu/r)/r;
+    r+=h*ww;v+=h*(x-ww*vw/rw);w+=h*(vw*vw-mu/rw)/rw;
+    a+=h*vw/rw;m-=dm;t+=h;
+    if(F||j%8===0||j===count-1)save(F)
+   }
+  }
+  leg(first,thrust,.1);leg(coast,0,.42);leg(last,thrust,.1);
+  return {a,dt:t,error:[r-target,w,v-omega*target],mass:m}
+ }
+ for(let n=0;n<5;n++){
+  const e=propagate(args).error;
+  if(Math.hypot(...e)<1e-5)break;
+  const J=e.map(x=>[0,0,0,-x]);
+  for(let j=0;j<3;j++){
+   const dt=j===1?.04:.001,p=args.slice();p[j]+=dt;
+   const y=propagate(p).error;
+   for(let i=0;i<3;i++)J[i][j]=(y[i]-e[i])/dt
+  }
+  for(let j=0;j<3;j++){
+   for(let i=j+1;i<3;i++)if(Math.abs(J[i][j])>Math.abs(J[j][j]))[J[i],J[j]]=[J[j],J[i]];
+   const den=J[j][j];
+   for(let k=j;k<4;k++)J[j][k]/=den;
+   for(let i=0;i<3;i++)if(i!==j){
+    const c=J[i][j];
+    for(let k=j;k<4;k++)J[i][k]-=c*J[j][k]
+   }
+  }
+  for(let j=0;j<3;j++)args[j]+=J[j][3]
+ }
+ const points=[],result=propagate(args,points);
+ if(!(Math.hypot(...result.error)<.02&&args.every(x=>x>0)))throw Error('Tanker intercept did not converge');
+ return {...result,first:args[0],last:args[2],points}
+}
+
+// The recipient leaves the pad first. Each supply ship lifts off from the
+// rotating launch site on its own pass and carries its own dry and return mass.
+function tankerSchedule({cut,ascent,spin,earth,park,port,wet,capacity,ex,options,state:s,
+                         begin,take,impulse,ellipse,events,fail}){
+ const {sqrt,cos,sin,PI,min,max,atan2,hypot,exp,log,abs}=Math;
+ const tau=2*PI,G=9.80665,vc=r=>sqrt(earth.mu/r),n=r=>vc(r)/r;
+ const circular=vc(park),omega=n(park),r0=s.r,origin=s.a;
+ const bound=(a,u)=>max(-u,min(u,a)),cl=x=>max(0,min(1,x));
+ const smooth=x=>cl(x)**2*(3-2*cl(x));
+ const xfer=(lo,hi)=>{
+  const a=(lo+hi)/2;
+  return {a,dt:PI/n(a),v1:sqrt(earth.mu*(2/lo-1/a)),v2:sqrt(earth.mu*(2/hi-1/a))}
+ };
+ const up=xfer(r0,park),arrival=cut.t+up.dt;
+ const coast=t=>origin+PI+(t-arrival)*omega;
+ Object.assign(s,{bank:cut.bank,trip:0,dx:0,dy:0,vx:0,vy:0,tm:0,ta:0,tr:0,tv:0,tw:0,
+  tripStart:0,since:0,throttle:0,load:0,delivered:0,coupled:0,jetX:0,jetY:0,localTime:0,rolling:0});
+ begin('raise');
+ impulse(hypot(s.v-up.v1,s.w));s.v=up.v1;s.w=0;
+ for(let i=1;i<=360;i++){
+  ellipse(earth,r0,park,origin,PI*i/360,cut.t);
+  const turn=smooth((s.t-cut.t)/135);
+  s.pitch=cut.p+(PI/2-cut.p)*turn;s.bank=cut.bank*(1-turn);take()
+ }
+ impulse(abs(circular-s.v));s.v=circular;s.w=0;take();
+ const inlet=s.m,needed=wet-inlet;
+ const tankerDry=110000,reserve=25000,limit=min(105000,cut.m-tankerDry-reserve-10000);
+ const total=Math.ceil(needed/limit),lot=needed/total,rate=options.pump??470;
+ if(rate<=0||limit<=0||(options.stock??Infinity)<needed)fail('tanker reserve insufficient');
+ const visits=[];
+ events.transfer={initial:inlet,received:needed,available:total*lot,total,visits,tankerDry,reserve,lot};
+ // Leave the chaser 320 m aft and 68 m below at the top of its transfer.
+ // Phase at launch includes site rotation and the different coast durations.
+ const low=park-68,arc=xfer(r0,low),lag=320/park;
+ const path=shootIntercept(earth,cut,arc,low,omega,ex);
+ const period=tau/(omega-spin);
+ const bias=(lag+path.a-PI+omega*(up.dt-path.dt))/(omega-spin);
+ const waitTo=t=>{s.t=t;s.a=coast(t);s.localTime=t-cut.t};
+ const turnTo=(t,dt=12)=>{
+  const start=s.t,count=Math.ceil((t-start)/dt);
+  for(let j=1;j<=count;j++){waitTo(start+(t-start)*j/count);take()}
+ };
+ const first=period*Math.ceil((s.t+35-bias)/period)+bias;
+ events.firstLaunch=first;turnTo(first-16);
+ const runs=[];
+ function record(t){
+  s.since=t-s.tripStart;
+  const angle=s.ta-s.a,c=cos(angle),h=sin(angle),rel=s.tv-omega*s.tr;
+  // X points aft, Y radially outward, as in the ascent director.
+  s.dx=-s.tr*h;s.dy=s.tr*c-park;
+  s.vx=-s.tw*h-rel*c;s.vy=s.tw*c-rel*h;
+  s.range=hypot(s.dx,s.dy+port);
+  s.closing=-(s.dx*s.vx+(s.dy+port)*s.vy)/max(.0001,s.range);
+  s.stock=max(0,s.load);take()
+ }
+ function ascentAt(time){
+  const body=ascent;
+  let i=0,j=body.length-1;
+  while(i+1<j){const k=(i+j)>>1;if(body[k].t<=time)i=k;else j=k}
+  const a=body[i],b=body[j],w=cl((time-a.t)/(b.t-a.t));
+  const at=k=>a[k]+w*(b[k]-a[k]);
+  return {h:at('h'),d:at('d'),v:at('v'),w:at('w'),m:at('m'),power:at('power')}
+ }
+ for(let serial=1;serial<=total;serial++){
+  const start=first+(serial-1)*period,cutTime=start+cut.t;
+  const v={serial,start,cutTime,phase:start*(omega-spin)%tau,received:0};
+  visits.push(v);
+  if(serial===2)begin('campaign');
+  v.from=s.t;
+  if(serial>1)turnTo(start-16);
+  s.trip=serial;s.tripStart=start;s.flow=s.coupled=s.attached=s.throttle=0;s.load=lot;
+  const launchAt=t=>{
+   const e=ascentAt(max(0,t-start));
+   waitTo(t);s.ta=e.d/earth.R+spin*t;s.tr=earth.R+e.h;s.tv=e.v;s.tw=e.w;
+   s.tm=t<cutTime?1320000:cut.m;
+   s.throttle=t<start?0:e.power;
+   record(t)
+  };
+  if(serial===1)begin('tanker');
+  launchAt(start-16);
+  for(let i=0;i<=225;i++)launchAt(start+cut.t*i/225);
+  v.launchMass=s.tm;
+  if(serial===1)begin('match');
+  const a0=origin+spin*start;
+  v.firstBurn=path.first;v.lastBurn=path.last;
+  for(const u of path.points){
+   waitTo(cutTime+u.t);
+   s.tr=u.r;s.ta=a0+u.a;s.tv=u.v;s.tw=u.w;s.tm=u.m;s.throttle=u.F/2240000;record(s.t)
+  }
+  s.throttle=0;record(s.t);
+  v.match=s.t;v.offset=[s.dx,s.dy];v.arrivalMass=s.tm;
+  if(serial===1)begin('dock');
+  // Exact rotating-frame gravity and Coriolis terms, not prescribed positions.
+  // Track the long axis first. The radial corridor only opens at the hold point.
+  let x=s.dx,y=s.dy,vx=s.vx,vy=s.vy;
+  function fly(dt,ax,ay){
+   const gravity=(x,y)=>omega*omega-earth.mu/hypot(x,park+y)**3;
+   const f=gravity(x,y),mx=x+vx*dt*.5,my=y+vy*dt*.5;
+   const ux=vx+(x*f+2*omega*vy+ax)*dt*.5;
+   const uy=vy+((park+y)*f-2*omega*vx+ay)*dt*.5;
+   const g=gravity(mx,my);
+   x+=dt*ux;y+=dt*uy;
+   vx+=(mx*g+2*omega*uy+ax)*dt;vy+=((park+my)*g-2*omega*ux+ay)*dt;
+   waitTo(s.t+dt);
+   const a=atan2(-x,park+y);
+   s.tr=hypot(park+y,x);s.ta=s.a+a;
+   s.tv=omega*s.tr-vx*cos(a)-vy*sin(a);s.tw=vy*cos(a)-vx*sin(a);
+   s.jetX=ax;s.jetY=ay;s.tm*=exp(-hypot(ax,ay)*dt/(G*310))
+  }
+  let aligned=0;
+  for(let i=0;i<4800;i++){
+   if(!aligned&&abs(x)<.08&&abs(vx)<.018&&abs(y+46)<.09&&abs(vy)<.03){
+    aligned=v.aligned=s.t
+   }
+   const radial=aligned&&s.t-aligned>=8;
+   const targetX=-bound(x*.088,2.55);
+   const gap=-port-y;
+   const targetY=radial?min(.66,.026+gap*.051):bound((-46-y)*.09,.52);
+   const ax=bound((targetX-vx)*.31-2*omega*vy,.093);
+   const ay=bound((targetY-vy)*.34+2*omega*vx-(omega**2-earth.mu/hypot(park+y,x)**3)*(park+y),.081);
+   fly(.125,ax,ay);
+   if(i%4===0)record(s.t);
+   if(radial&&abs(y+port)<.004&&abs(x)<.014&&hypot(vx,vy)<.043){
+    v.latch={time:s.t,range:abs(y+port),speed:hypot(vx,vy),error:x};
+    if(serial===1)events.latch=v.latch;
+    s.attached=1;s.coupled=1;s.jetX=s.jetY=0;
+    x=vx=vy=0;y=-port;
+    fly(0,0,0);record(s.t);break
+   }
+  }
+  if(!s.attached)fail('missed radial docking corridor: '+[x,y,vx,vy].map(q=>q.toFixed(5)));
+  if(serial===1)begin('refuel');
+  v.initial=s.m;v.before=s.tm;
+  if(s.tm-s.load<tankerDry+reserve+250)fail('return reserve');
+  for(let j=0;s.load>0&&j<5000;j++){
+   const dt=1,d=min(s.load,rate*dt*cl((j-12)/22));
+   s.flow=d/dt;s.m+=d;s.tm-=d;s.load-=d;s.delivered+=d;v.received+=d;
+   waitTo(s.t+dt);s.ta=s.a;record(s.t)
+  }
+  if(s.load>0)fail('pump timeout');
+  v.after=s.tm;v.stop=s.t;s.flow=0;
+  waitTo(s.t+12);s.ta=s.a;record(s.t);
+  if(serial===1)begin('undock');
+  s.attached=s.coupled=0;v.clear=s.t;
+  for(let i=0;i<240;i++){
+   fly(.5,i<40?.023:0,i<40?-.081:0);
+   if(i%2||i===0)record(s.t)
+  }
+  v.end=s.t;v.reserve=s.tm-tankerDry;
+  if(v.reserve<reserve||s.range<120)fail('tanker did not clear safely');
+  runs.push(v)
+ }
+ begin('depart');
+ s.jetX=s.jetY=s.throttle=0;
+ return {runs,period,arrival}
+}
+
 // Mission design in SI, in the local horizontal/radial plane. Kepler coasts,
 // finite thrust and independent moving target states share one mission clock.
 function solveExpedition(cut,mars=false,options={}){
@@ -7857,14 +8116,14 @@ function solveExpedition(cut,mars=false,options={}){
                  {R:1737400,mu:4.902800118e12,spin:tau/2360591.5,id:1};
  const home=149597870700,sun={R:0,mu:1.32712440042e20,spin:0,id:3};
  const center=mars?sun:earth,D=mars?227939200000:384400000;
- const dry=mars?134000:143000,wet=1320000,ex=380*G;
- const peri=body.R+(mars?240000:100000),port=58.2,park=E+400000;
+ const dry=mars?134000:143000,wet=mars?1320000:850000,ex=380*G;
+ const peri=body.R+(mars?240000:100000),port=12.2,park=E+400000;
  const vc=(b,r)=>sqrt(b.mu/r),n=(b,r)=>vc(b,r)/r;
  const period=(b,a)=>tau/n(b,a);
  const speed=(b,r,a)=>sqrt(b.mu*(2/r-1/a));
  const energy=(b,f)=>.5*(f.v*f.v+f.w*f.w)-b.mu/f.r;
  const state={t:cut.t,r:E+cut.h,v:cut.v,w:cut.w,a:cut.d/E+(cut.spin??tau/86164.09*.9)*cut.t,m:cut.m,
-  pitch:cut.p,thrust:0,rcs:0,heat:0,q:0,dv:0,stock:options.stock??1210000,flow:0,range:0,closing:0,
+  pitch:cut.p,thrust:0,rcs:0,heat:0,q:0,dv:0,stock:0,flow:0,range:0,closing:0,
   leg:0,jet:0,landed:0,contact:0,frame:0,heading:0,attached:0,portTilt:0};
  const track={},bounds={},events={},frames=[earth,body,body,sun];
  let section,world=earth;
@@ -7888,59 +8147,14 @@ function solveExpedition(cut,mars=false,options={}){
   f.t+=dt;f.m-=burn;f.dv+=G*isp*log(m/f.m);
   f.thrust=rcs?0:T;f.rcs=rcs?T:0
  }
- // A moving target is phased to arrive just ahead of the transfer apogee.
- const s=state,r0=s.r,am=(r0+park)/2,flight=period(earth,am)/2;
- const line=s.a,lead=(port+320)/park,meet=s.t+flight,omega=n(earth,park);
- function nav(){
-  const off=line+PI+lead+omega*(s.t-meet)-s.a;
-  const dx=park*sin(off),dy=park*cos(off)-s.r;
-  s.range=hypot(dx,dy)-port;
-  s.closing=(dx*(s.v-s.r*omega)+dy*s.w)/max(1,hypot(dx,dy));
-  s.portTilt=off;s.heading=dy
- }
- nav();begin('match');
- const injection=speed(earth,r0,am);
- impulse(hypot(s.v-injection,s.w));s.v=injection;s.w=0;
+ const s=state;
  function ellipse(b,rp,ra,angle,u,t0=0){
   const a=.5*(ra+rp),e=(ra-rp)/(ra+rp),M=u-e*sin(u),l=sqrt(b.mu*a*(1-e*e));
   s.t=t0+M/n(b,a);s.r=a*(1-e*cos(u));s.v=l/s.r;s.w=sqrt(b.mu*a)*e*sin(u)/s.r;
   s.a=angle+atan2(sqrt(1-e*e)*sin(u),cos(u)-e)
  }
- for(let i=1;i<=480;i++){ellipse(earth,r0,park,line,PI*i/480,cut.t);nav();take()}
- impulse(abs(vc(earth,park)-s.v));s.v=vc(earth,park);s.w=0;nav();take();
- // Approach along the velocity vector. Cancel Coriolis drift with radial
- // thrusters and reduce allowed closure rate inside the keep-out sphere.
- begin('dock');
- for(let i=0;i<4700;i++){
-  const target=min(2.2,.04+s.range*.034,sqrt(max(0,.09*s.range)));
-  const rel=s.v-omega*s.r;
-  const ax=clip(.33*(target-rel)+2*omega*s.w,-.082,.082);
-  const ay=clip(-(s.v*s.v-earth.mu/s.r)/s.r-.21*s.w-.009*(s.r-park),-.074,.074);
-  advance(.125,ax,ay,310,0,0,true);nav();
-  if(s.range<=.004&&abs(s.closing)<.065&&abs(s.heading)<.018){
-   events.latch={range:s.range,speed:s.closing,error:s.heading,time:s.t};
-   s.attached=1;s.range=s.closing=s.rcs=0;s.r=park;s.v=omega*park;s.w=0;
-   s.a=line+PI+lead+omega*(s.t-meet)-port/park;take();break
-  }
-  if(i%4===0)take()
- }
- if(!s.attached)fail('missed capture envelope: '+[s.range,s.closing,s.heading,s.w].map(x=>x.toFixed(5)));
- begin('refuel');
- const inlet=s.m,needed=wet-inlet,rate=options.pump??520;
- if(rate<=0||s.stock<needed)fail('depot reserve insufficient');
- events.transfer={initial:inlet,received:needed,available:s.stock};
- for(let j=0;s.m<wet&&j<4000;j++){
-  const dt=2,draw=min(needed,rate*dt*clip((j-12)/40),wet-s.m,s.stock);
-  s.flow=draw/dt;s.m+=draw;s.stock-=draw;s.t+=dt;s.a+=omega*dt;take()
- }
- if(s.m<wet)fail('pump timeout');
- s.flow=0;s.t+=30;s.a+=30*omega;take();
- // Back out and clear the approach corridor before firing the main engines.
- s.attached=0;begin('depart');
- for(let i=0;i<240;i++){
-  const ax=i<35?-.1:i>=205?.1:0;
-  advance(1,ax,-(s.v*s.v-earth.mu/s.r)/s.r,310,0,0,true);nav();take()
- }
+ const supply=tankerSchedule({cut,ascent:options.ascent,spin:cut.spin??tau/86164.09*.9,
+  earth,park,port,wet,ex,options,state:s,begin,take,impulse,ellipse,events,fail});
  const apo=D*(mars?1.00008:1.045),aCruise=((mars?home:park)+apo)/2;
  const excess=speed(sun,home,aCruise)-vc(sun,home);
  const goal=mars?.5*excess**2:-earth.mu/(2*aCruise);
@@ -8111,8 +8325,20 @@ function solveExpedition(cut,mars=false,options={}){
    let i=1;while(i<knots.length-1&&p>knots[i][0])i++;
    const [u,x]=knots[i-1],[v,y]=knots[i];return x+(y-x)*clip((p-u)/(v-u))
   }
+  const visit=supply.runs[0];
+  if(key==='tanker')t=warp([[0,a],[.1,visit.start],[.27,visit.start+27],[.59,visit.start+138],[.68,visit.start+152],[1,b]]);
+  if(key==='match')t=warp([[0,a],[.115,a+visit.firstBurn],[.2,a+70],[.61,b-210],[.8,b-26],[.89,b-visit.lastBurn],[1,b]]);
+  if(key==='dock')t=warp([[0,a],[.4,visit.aligned],[.46,visit.aligned+8],[.78,b-27],[1,b]]);
+  if(key==='campaign'){
+   const z=clip(p)*(supply.runs.length-1),i=min(Math.floor(z),supply.runs.length-2),u=z-i;
+   const e=supply.runs[i+1];
+   const steps=[[0,e.from],[.15,e.start-16],[.18,e.start],[.28,e.start+138],[.32,e.start+154],[.39,e.cutTime],
+    [.54,e.match-36],[.58,e.match],[.7,e.aligned],[.79,e.latch.time],[.93,e.clear],[1,e.end]];
+   let j=1;while(u>steps[j][0]&&j<steps.length-1)j++;
+   const [q,l]=steps[j-1],[r,h]=steps[j];t=l+(h-l)*clip((u-q)/(r-q))
+  }
   if(key==='capture')t=warp([[0,a],[.38,events.brake-580],[.56,events.brake],[1,b]]);
-  if(key==='depart'&&mars)t=warp([[0,a],[.38,a+240],[.8,events.inject.t],[1,b]]);
+  if(key==='depart'&&mars)t=warp([[0,a],[.65,events.inject.t],[.81,events.inject.t+2500],[1,b]]);
   if(key==='lower')t=warp([[0,a],[.25,a+duration],[1,b]]);
   if(key==='descent'&&mars)t=warp([[0,a],[.39,events.ignition.t],[1,b]]);
   if(key==='landing')t=warp([[0,a],[.34,arr.find(f=>f.r-R-baseH<165).t],[.84,events.contact.t],[1,b]]);
@@ -8123,7 +8349,178 @@ function solveExpedition(cut,mars=false,options={}){
   const ref=frames[f.frame];f.h=f.r-ref.R-(ref===body?baseH:0);
   f.u=f.v-ref.spin*f.r;f.fuel=f.m-dry;return f
  }
- return {sample,track,bounds,events,body,earth,center,mars,wet,dry,soi,park,D,port,baseH}
+ return {sample,track,bounds,events,body,earth,center,mars,wet,dry,soi,park,D,port,baseH,supply}
+}
+
+// A second camera follows a supply launch. It never selects another archive
+// record, changes the timeline, or rewinds the recipient's mission clock.
+let launchShip=null,activeTankerPose=null;
+function stackForTanker(){
+ const {s,b,h}=activeRig();s.visible=false;
+ if(!launchShip)launchShip=ship(raised,3);
+ launchShip.visible=true;return {s:launchShip,b,h}
+}
+function tankerLeg(plan,f){
+ if(!['tanker','match','dock','refuel','undock','campaign'].includes(station))return null;
+ const visits=plan.supply.runs;
+ const v=visits.find(x=>f.t<=x.end+.00001)||visits.at(-1),t=f.t;
+ const op=t<v.start-16?'wait':t<v.cutTime?'tanker':t<v.match?'match':
+  t<v.latch.time?'dock':t<v.clear?'refuel':'undock';
+ const l=op==='wait'?v.from:op==='tanker'?v.start-16:op==='match'?v.cutTime:
+  op==='dock'?v.match:op==='refuel'?v.latch.time:v.clear;
+ const r=op==='wait'?v.start-16:op==='tanker'?v.cutTime:op==='match'?v.match:
+  op==='dock'?v.latch.time:op==='refuel'?v.clear:v.end;
+ return {op,v,elapsed:t-v.start,p:clamp((t-l)/max(.001,r-l))}
+}
+// Lateral hardpoints on the dorsal / ventral walls. Both ship datums
+// coincide along track. The matching rings meet 6.10 m from each axis.
+function transferPort(root,side){
+ const link=group(root);
+ const {Graphite:dark,Inox:steel,Bronze:gold,Ivory:white}=archivePaint;
+ const k=new Kit(link);
+ for(const y of [14.4,23.8]){
+  k.b(steel,side*4.46,y,0,.39,2.34,2.03);
+  k.b(dark,side*4.77,y,0,.37,1.97,1.83);
+  k.c(steel,side*5.37,y,0,.68,1.05,0,[0,0,PI/2]);
+  k.c(gold,side*5.68,y,0,.78,.31,0,[0,0,PI/2]);
+  k.c(dark,side*5.95,y,0,.8,.30,0,[0,0,PI/2]);
+  for(const z of [-.51,.51])k.line(white,[side*4.62,y-1,z],[side*5.88,y,z],.081)
+ }
+ for(const z of [-.43,.43])k.line(steel,[side*4.8,14.9,z],[side*4.8,23.3,z],.12);
+ k.done();return link
+}
+function renderAscentFeed(elapsed,aspect,t,dt){
+ const sec=max(0,elapsed),k=sec<=138?'lift':sec<=151?'sep':'insert';
+ const p=k==='lift'?sec/138:k==='sep'?(sec-138)/13:clamp((sec-151)/(missionFor(record).cutoff-151));
+ const v=samplePose(k,p,record,sec);v.tanker=true;
+ const lens=viewsAt(v,false,max(.41,aspect),aspect<1.09);
+ activeTankerPose=v;
+ try{
+  if(v.alt<2.6){
+   direct(t,dt,v);
+   perspective(camera,lens,v.sPos,aspect,true);
+   if(t-prevShadow>.1||dirty){renderer.shadowMap.needsUpdate=true;prevShadow=t}
+   biosphere.local();renderer.render(scene,camera);
+   groundJet.visible=false
+  }else orbitView(v,false,lens,aspect,t)
+ }finally{
+  if(launchShip)launchShip.visible=false;
+  activeTankerPose=null;resetSpaceEffects()
+ }
+ return max(v.boosterThrust,v.shipThrust)
+}
+const pairedShips=new Map();
+function formation(plan,f,t,dt){
+ let set=pairedShips.get(plan);
+ if(!set){
+  const carrier=ship(orbitBody,3);
+  const port=transferPort(carrier,1);
+  const blink=sprite(port,halo,0x91f3ff,5.72,23.8,1.04,1.62,.7,true);
+  const receiver=orbitalFleet[plan.mars?5:3][0];
+  const plume=makePlumes({ship:carrier,jets:[],exits:shipBells});
+  set={receiver,carrier,blink,plume};pairedShips.set(plan,set)
+ }
+ const {receiver,carrier,blink}=set;
+ const leg=tankerLeg(plan,f),op=leg?.op||'raise',v=leg?.v,age=leg?.elapsed;
+ set.plume({t:f.t,h:f.h,thrust:op==='match'?2240000*f.throttle:0,jet:0},false);
+ const width=innerWidth,H=innerHeight,narrow=width/H<1.17,d=renderer.getPixelRatio();
+ const two=op==='tanker'?S(-16,-4,age):op==='match'?S(350,680,f.range):0;
+ const size=Math.round((narrow?H:width)*two*.48*d)/d,half=size>=64;
+ const left=narrow?[0,half?size:0,width,half?H-size:H]:[0,0,half?width-size:width,H];
+ const right=narrow?[0,0,width,size]:[width-size,0,size,H];
+ const viewport=rect=>{renderer.setViewport(...rect);renderer.setScissor(...rect);renderer.setScissorTest(true)};
+ const align=op==='match'?S(1750,337,f.range):op==='dock'||op==='refuel'?1:op==='undock'?1-S(.4,1,leg.p):0;
+ const release=op==='undock'?1-S(.03,.75,leg.p):1;
+ const aft=align*f.dx*release,down=align*f.dy*release;
+ const isDock=op==='dock'||op==='refuel'||op==='undock';
+ const attitude=rotationFor(f.pitch,f.bank);
+ const receiverAxis=yAxis.clone().applyQuaternion(attitude);
+ const cut=missionFor(record).plan;
+ function reset(){
+  resetSpaceEffects();orbitBody.visible=true;orbitBody.rotation.set(0,0,0);
+  for(const [s,b] of orbitalFleet)s.visible=b.visible=false;
+  carrier.visible=luna.visible=earthRoute.visible=baySlot.o.visible=false
+ }
+ function drawRecipient(){
+  reset();
+  receiver.visible=true;receiver.position.set(0,0,0);receiver.quaternion.copy(attitude);
+  controlFlaps(receiver,null);lunarFeet(receiver,0);
+  carrier.visible=isDock||(op==='match'&&f.range<2700);
+  if(carrier.visible){
+   carrier.quaternion.copy(attitude);
+   carrier.position.set(f.dx,f.dy,0);
+   blink.material.opacity=f.coupled>.5?.95:.36+.36*sin(t*3);
+   controlFlaps(carrier,null)
+  }
+  const aspect=left[2]/left[3];
+  const aim=receiverAxis.clone().multiplyScalar(25);
+  const portrait=aspect<1.09?min(2.6,Math.pow(1.09/max(.18,aspect),.73)):1;
+  const offset=V(36,30,148).multiplyScalar(portrait);
+  const close=align*S(105,19,f.range);
+  const normal=offset.clone();
+  const halfFrame=Math.tan(deg(39)/2);
+  // Fit both hulls and the physical separation inside a common shot.
+  // As the tanker approaches the flank, ease into the docking collar.
+  if(align>0){
+   aim.x+=aft*.5;aim.y+=down*.5;
+   const z=max(99, (abs(f.dx)*release+73)/(1.56*halfFrame*aspect),
+    (abs(f.dy)*release+28)/(1.06*halfFrame));
+   offset.lerp(V(z*.125,z*mix(.16,.25,close),z),align);
+  }
+  if(op==='raise'&&phase<.19){
+   const prev=viewsAt(epochState('insert',1,record),false,aspect,aspect<1.09);
+   const progress=S(0,.19,phase);
+   offset.lerp(prev.eye.clone().sub(prev.aim),1-progress);
+   aim.lerp(prev.aim,1-progress)
+  }
+  if(viewIndex===1)offset.set(91,34,93).multiplyScalar(portrait);
+  if(viewIndex===2)offset.set(0,0,145).multiplyScalar(portrait);
+  if(viewIndex===3)offset.multiplyScalar(1.79);
+  if(viewIndex===4)offset.set(12,123,37).multiplyScalar(portrait);
+  if(viewIndex===5){aim.x=-19+aft*.5;offset.set(13,4,39).multiplyScalar(portrait)}
+  if(viewIndex===6){aim.set(0,0,0);offset.set(22,2,16)}
+  sightLine(orbCam,aim.clone().add(offset),aim,39,false,aspect);
+  biosphere.demo(f.h/1000,false,f);
+  renderer.render(space,orbCam)
+ }
+ function drawChaser(){
+  reset();carrier.visible=true;carrier.position.set(0,0,0);
+  const aspect=right[2]/right[3],a=missionFor(record).plan.s.find(x=>x.t>=cut.cutoff);
+  const turn=S(0,160,f.t-v.cutTime);
+  carrier.quaternion.copy(rotationFor(mix(a.p,PI*.5,turn),a.bank*(1-turn)));
+  const aim=yAxis.clone().applyQuaternion(carrier.quaternion).multiplyScalar(25);
+  const d=aspect<1.09?min(2.6,Math.pow(1.09/max(.18,aspect),.73)):1;
+  perspective(orbCam,{eye:aim.clone().addScaledVector(V(36,30,148),d),aim,roll:0,f:39},originZero,aspect);
+  biosphere.demo((f.tr-plan.earth.R)/1000,false,{t:f.t,a:f.ta});
+  renderer.render(space,orbCam)
+ }
+ ignition=0;
+ try{
+  viewport(left);drawRecipient();
+  if(half){
+   viewport(right);
+   if(op==='tanker')ignition=renderAscentFeed(age,right[2]/right[3],t,dt);
+   else drawChaser()
+  }
+ }finally{
+  carrier.visible=false;
+  renderer.setScissorTest(false);renderer.setViewport(0,0,width,H)
+ }
+ pairingHUD(half,narrow,size,leg,plan);
+}
+function pairingHUD(half,narrow,size,leg,plan){
+ hudSub.hidden=!half;
+ if(!half)return;
+ const separator=$('feedLine'),ship=$('shipFeed'),tank=$('boostFeed');
+ $('lapProgress').hidden=true;separator.hidden=ship.hidden=tank.hidden=false;
+ separator.style.cssText=narrow?'bottom:'+size+'px;left:0;height:1px;width:100%':'right:'+size+'px;top:0;width:1px;height:100%';
+ const top=max(80,$('modebar').getBoundingClientRect().bottom+11);
+ const inset=min(24,innerWidth*.03);
+ ship.style.cssText='top:'+top+'px;left:'+inset+'px';
+ tank.style.cssText='top:'+(narrow?innerHeight-size+10:top)+'px;left:'+(narrow?inset:innerWidth-size+inset)+'px';
+ hudText(ship,(plan.mars?'MARS SHIP':'LUNAR SHIP')+'  ·  400 KM');
+ hudText(tank,'TANKER '+pad2(leg.v.serial)+'  ·  '+(leg.op==='tanker'?hms(leg.elapsed):'PHASING'));
+ tank.hidden=size<(narrow?145:225);
 }
 
 const expeditions=new Map();
@@ -8132,7 +8529,7 @@ function voyage(m){
  if(!expeditions.has(m.type)){
   const {plan}=missionFor(m);
   const cutoff=plan.s.find(f=>f.t>=plan.cutoff);
-  expeditions.set(m.type,solveExpedition({...cutoff,spin:plan.spin},m.type==='mars'))
+  expeditions.set(m.type,solveExpedition({...cutoff,spin:plan.spin},m.type==='mars',{ascent:plan.s}))
  }
  return expeditions.get(m.type)
 }
@@ -8143,7 +8540,7 @@ function flightLabel(m,key){
   depart:mars?'Earth escape':'Translunar injection',transfer:mars?'Heliocentric transfer':'Lunar transfer',
   capture:world+' approach',arrival:mars?'Low Mars orbit':'Low lunar orbit',
   lower:world+' · Descent orbit',descent:mars?'Mars · Atmospheric entry':'Moon · Powered approach',
-  landing:mars?'Mars · Volcanic plain':'Moon · Crater plain'})[key];
+  landing:mars?'Mars · Volcanic plain':'Moon · Crater plain'})[key]||a[2];
  if(key==='descent')a[3]=mars?'The ship presents its heat shield to the flow. Aerodynamic drag and lift slow the vehicle before it pitches engines first for retropropulsion.':'With no air to brake against, the lander fires opposite its motion. Thrust gradually rotates upright as horizontal speed falls.';
  if(key==='landing')a[3]+=mars?' The main engines throttle down as the ship reaches the surface.':' High-mounted jets take over to reduce the blast beneath the vehicle.';
  return a
@@ -8165,10 +8562,11 @@ function refreshLens(){
 }
 let distantMode=false;
 function syncExpeditionUI(){
+ if(distant(record))meta.campaign[5]=(record.type==='mars'?10:5)*14;
  if(distantMode!==farView()){
   distantMode=farView();
   document.body.classList.toggle('deep',distantMode);
-  instruments.hidden=!distantMode;engineCode='';refreshLens()
+  instruments.hidden=!distantMode;supplies.hidden=approachGraph.hidden=true;document.body.classList.remove('joining');engineCode='';refreshLens()
  }
 }
 function spaceInstruments(){
@@ -8177,16 +8575,35 @@ function spaceInstruments(){
  const dist=x=>x>5e8?(x/1e9).toFixed(2)+' M km':x>=1e6?Math.round(x/1e3).toLocaleString('en-US')+' km':x>=1000?(x/1000).toFixed(1)+' km':max(0,x).toFixed(x<10?2:0)+' m';
  const vel=x=>abs(x)>=2000?(x/1000).toFixed(2)+' km/s':(abs(x)<.005?0:x).toFixed(abs(x)<10?2:1)+' m/s';
  const ton=x=>(x*.001).toFixed(1)+' t';
- const flag=f.landed?'Touchdown':f.attached?f.flow?'Pumping':'Hard dock':f.jet>.5?'Landing jets':f.thrust>1?'Engine burn':k==='descent'&&f.q>20?'Entry':k==='dock'?'Closing':meta[k][1];
+ const leg=tankerLeg(plan,f),op=leg?.op||k,visit=leg?.v;
+ const flag=k==='transfer'&&phase>.54&&phase<.89?'Turn for capture':op==='wait'?'Launch window':op==='tanker'?leg.elapsed<0?'Countdown':leg.elapsed<138?'Tanker ascent':leg.elapsed<151?'Hot staging':'Tanker insertion':
+  op==='match'?f.throttle>.03?leg.p<.35?'Raise apogee':'Match velocity':'Closing orbit':
+  op==='dock'?f.t<visit.aligned?'Aligning':f.t<visit.aligned+8?'Station keeping':'Side approach':
+  op==='undock'?'Backing away':op==='refuel'?f.flow>0?'Transferring':f.t>=visit.stop?'Valves shut':'Chilldown':
+  f.landed?'Touchdown':f.jet>.5?'Landing jets':f.thrust>1?'Engine burn':k==='descent'&&f.q>20?'Entry':meta[k][1];
+ matchDiagram(plan,leg,f);supplies.hidden=!leg;document.body.classList.toggle('joining',op==='match'||op==='dock');
+ if(leg)setSupplySelector(plan,visit);
+ transferBars.hidden=op!=='refuel';
+ if(!transferBars.hidden){
+  const {lot,initial}=plan.events.transfer;
+  const pct=[f.load/lot,(f.m-initial)/(plan.wet-initial)];
+  [...transferBars.children].forEach((row,i)=>{
+   row.querySelector('i').style.setProperty('--loaded',100*clamp(pct[i])+'%');
+   row.querySelector('span').textContent=ton(i?f.fuel:f.load)
+  })
+ }
  const show=(el,x)=>{if(el.textContent!==x)el.textContent=x};
- show($('burnText'),flag);show($('stageTag'),f.landed?'Touchdown':meta[k][1]);
- show($('eraCode'),showTrack?'TRAJECTORY':meta[k][1].toUpperCase());
- if($('guide').lastChild?.nodeType===3)$('guide').lastChild.nodeValue=showTrack||k==='transfer'?'Orbital trajectory':'Flight camera';
+ show($('burnText'),flag);show($('stageTag'),leg?'TANKER '+pad2(visit.serial)+' / '+pad2(plan.supply.runs.length):f.landed?'Touchdown':meta[k][1]);
+ show($('eraCode'),showTrack?'TRAJECTORY':leg?flag.toUpperCase():meta[k][1].toUpperCase());
+ if($('guide').lastChild?.nodeType===3)$('guide').lastChild.nodeValue=showTrack?'Orbital trajectory':'Flight camera';
  show($('missionClock'),clockRead=f.t<86400?hms(f.t):'T+'+floor(f.t/86400)+'d '+hms(f.t%86400).slice(2));
  show($('stageLabel'),'Mission time');
  let data=[['Altitude',dist(f.h)],['Speed',vel(hypot(f.u,f.w))],['Propellant',ton(f.fuel)]];
- if(k==='dock'||k==='match')data=[['Range',dist(f.range)],['Closure',vel(f.closing)],['Altitude',dist(f.h)]];
- if(k==='refuel')data=[['Flow',Math.round(f.flow)+' kg/s'],['Depot',ton(f.stock)],['On board',ton(f.fuel)]];
+ if(op==='wait')data=[['Launch in',hms(visit.start-f.t).slice(2)],['Delivered',ton(f.delivered)],['Propellant',ton(f.fuel)]];
+ if(op==='tanker')data=[['Tanker altitude',dist(f.tr-plan.earth.R)],['Tanker speed',vel(Math.hypot(f.tv,f.tw))],['Lander altitude',dist(f.h)]];
+ if(op==='match')data=[['Range',dist(f.range)],['Closure',vel(f.closing)],['Orbit gap',dist(Math.abs(f.r-f.tr))]];
+ if(op==='dock'||op==='undock')data=[['Along track',dist(abs(f.dx))],['Port gap',dist(abs(f.dy+plan.port))],['Closure',vel(f.closing)]];
+ if(op==='refuel')data=[['Flow',Math.round(f.flow)+' kg/s'],['This flight',ton(visit.received-f.load)],['Delivered',ton(f.delivered)]];
  if(k==='transfer')data=[['To '+(plan.mars?'Mars':'Moon'),dist(f.range)],['Speed',vel(hypot(f.v,f.w))],['Propellant',ton(f.fuel)]];
  if(k==='landing'||k==='descent')data=[['Altitude',dist(max(f.h,0))],['Vertical',vel(f.landed?0:f.w)],['Ground',vel(abs(f.u))]];
  data.forEach(([a,b],i)=>{show(gauges[i].firstChild,a);show(gauges[i].lastChild,b)});
@@ -8198,6 +8615,55 @@ function spaceInstruments(){
   engineCode=tag;
   $('engines').innerHTML=count===12?'<span><svg viewBox="-30 -30 60 60">'+Array.from({length:12},(_,i)=>'<circle cx="'+20*sin(i*PI/6)+'" cy="'+20*cos(i*PI/6)+'" r="3.85" fill="#ffecbe"/>').join('')+'</svg><small>Jets</small></span>':engineDiagram(true,count)
  }
+}
+
+// A mission has one clock; this selector seeks within successive tanker
+// passes without changing the archive record or restarting the ascent.
+const supplies=document.createElement('div');
+supplies.id='supplies';supplies.hidden=true;$('hud').append(supplies);
+const transferBars=document.createElement('div');transferBars.id='supplyBars';
+transferBars.innerHTML='<div><b>Tanker</b><span></span><i></i></div><div><b>Lander</b><span></span><i></i></div>';
+instruments.append(transferBars);
+function setSupplySelector(plan,visit){
+ const count=plan.supply.runs.length;
+ if(supplies.childElementCount!==count){
+  supplies.replaceChildren();
+  for(let j=0;j<count;j++){
+   const b=document.createElement('button');
+   b.textContent=pad2(j+1);b.title='Tanker '+(j+1)+' · Follow launch';
+   b.setAttribute('aria-label',b.title);
+   b.onclick=()=>{startAt(j?'campaign':'tanker',j?(j-1+.15)/(count-1):0);play(true)};
+   supplies.append(b)
+  }
+ }
+ for(const [j,b] of Array.from(supplies.children).entries()){
+  b.classList.toggle('current',j===visit.serial-1);
+  b.classList.toggle('done',j<visit.serial-1)
+ }
+}
+
+const approachGraph=document.createElement('div');
+approachGraph.id='approachGraph';approachGraph.hidden=true;
+approachGraph.innerHTML='<svg viewBox="0 0 286 78" role="img" aria-label="Tanker path relative to the lander">'+
+ '<path stroke="#94aeca63" fill="none" stroke-dasharray="3 4" d="M15 18H270 M15 67H270 M15 18V67 M270 18V67"/>'+
+ '<path id="interceptLine" stroke="#6ccfe5" stroke-width="1.5" fill="none"/>'+
+ '<circle cx="15" cy="18" r="3.5" fill="#fff"/><circle id="tankerMark" fill="#ffd291" r="4"/>'+
+ '<text x="25" y="13">LANDER 400 KM</text><text x="268" y="13" text-anchor="end" id="tankerHeight"></text>'+
+ '</svg>';
+$('hud').append(approachGraph);
+let lastDiagram;
+function matchDiagram(plan,leg,f){
+ const visible=leg?.op==='match'&&f.range>670&&!showTrack;
+ approachGraph.hidden=!visible;if(!visible)return;
+ const data=plan.track.match,r=plan.earth.R,limit=data[0].dx;
+ const point=v=>[15+255*clamp(v.dx/limit),18+49*clamp((plan.park-v.tr)/179000)];
+ if(lastDiagram!==plan){
+  $('interceptLine').setAttribute('d','M'+data.filter((e,i)=>i%5===0||i===data.length-1).map(e=>point(e).join(',')).join(' L'));
+  lastDiagram=plan
+ }
+ const [x,y]=point(f);
+ $('tankerMark').setAttribute('cx',x);$('tankerMark').setAttribute('cy',y);
+ $('tankerHeight').textContent='TANKER '+Math.round((f.tr-r)*.001)+' KM'
 }
 
 // Nonuniform spacing keeps the contact patch in metres and the rim in kilometres.
@@ -8331,42 +8797,6 @@ function makeLander(stage,mars){
  }
  return {ship,rig,jets}
 }
-function propellantDepot(parent){
- const depot=group(parent),k=new Kit(depot);
- const {Inox:steel,Graphite:carbon,Ivory:cream,Gunmetal:metal,Bronze:gold}=archivePaint;
- lathe(depot,cream,[[.1,-24],[2.8,-23],[4.1,-21.9],[4.58,-20.4],[4.58,18.9],[4.13,20.7],[2.6,22],[1.18,22.7]],0,TAU,64);
- for(const y of [-21,-19,0,17,19]){
-  k.c(steel,0,y,0,4.69,.46);
-  k.c(carbon,0,y+.28,0,4.67,.09)
- }
- k.c(metal,0,23.63,0,1.25,2.5);
- k.c(gold,0,24.26,0,1.36,.38);
- k.c(steel,0,25.44,0,1.51,.86);
- k.c(carbon,0,25.93,0,1.1,.14);
- for(let j=0;j<8;j++){
-  const a=TAU*j/8,x=4.59*sin(a),z=4.59*cos(a);
-  k.line(steel,[x,-20,z],[x,19,z],.11);
-  k.line(steel,[x,19,z],[1.3*sin(a),23,1.3*cos(a)],.16);
-  k.b(metal,x,-16,z,.81,1.9,.54,a)
- }
- const arrayMat=new T.MeshStandardMaterial({color:0x1e3258,metalness:.58,roughness:.31,envMapIntensity:.74});
- for(const sign of [-1,1]){
-  k.b(gold,14*sign,-10,0,24,.47,.47);
-  for(const y of [-15.3,-4.7]){
-   for(let i=0;i<5;i++){
-    const x=sign*(8.6+i*3.86);
-    k.b(arrayMat,x,y,0,3.76,9.63,.15);
-    for(const j of [-1,1]){
-     k.b(steel,x+1.88*j,y,0,.082,9.72,.18);
-     k.b(gold,x,y+4.81*j,0,3.8,.088,.18)
-    }
-    for(let d=-4;d<=4;d++)k.b(metal,x,y+1.03*d,0,3.76,.025,.163)
-   }
-  }
- }
- k.done();
- return depot
-}
 function makePlumes(vehicle){
  const mat=new T.ShaderMaterial({
   uniforms:{uTime:{value:0},uHaze:{value:0}},transparent:true,side:T.DoubleSide,
@@ -8396,7 +8826,7 @@ function makePlumes(vehicle){
    glow.material.opacity=.77*p*q;light.material.opacity=p*q
   }
  }
- const main=archiveExits.Early.map(([x,y,z,r])=>plume(vehicle.ship,x,y,z,r));
+ const main=(vehicle.exits||archiveExits.Early).map(([x,y,z,r])=>plume(vehicle.ship,x,y,z,r));
  const upper=vehicle.jets.map(p=>plume(p,0,0,0,.24));
  return (f,mars)=>{
   mat.uniforms.uTime.value=f.t%100;mat.uniforms.uHaze.value=mars?S(35000,0,f.h):0;
@@ -8482,7 +8912,7 @@ function earthPortrait(){
 function planetSky(parent,mars){
  const data={
   globe:{value:planetMaps[+mars]},earth:{value:earthPortrait()},isMars:{value:mars},
-  altitude:{value:0},tilt:{value:0},solar:{value:V()},local:{value:0},chart:{value:false}
+  lookFrame:{value:new T.Matrix3()},altitude:{value:0},tilt:{value:0},solar:{value:V()},local:{value:0},chart:{value:false}
  };
  const skyMat=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:data,
  vertexShader:`varying vec3 ray;
@@ -8491,7 +8921,7 @@ function planetSky(parent,mars){
   ray=vec3(position.x/projectionMatrix[0][0],position.y/projectionMatrix[1][1],-1.)*mat3(viewMatrix);
  }`,
  fragmentShader:`varying vec3 ray;
- uniform sampler2D globe,earth;uniform vec3 solar;
+ uniform sampler2D globe,earth;uniform vec3 solar;uniform mat3 lookFrame;
  uniform bool isMars,chart;uniform float altitude,tilt,local;
  float hash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
  vec3 spaceColor(vec3 d){
@@ -8514,6 +8944,7 @@ function planetSky(parent,mars){
  void main(){
    vec3 d=normalize(ray),col=spaceColor(d);
    if(!chart){
+    d=lookFrame*d;
     float R=isMars?3389.5:1737.4;
     float h=max(.001,altitude*.001),r=h+R,term=h*(2.*R+h);
     float b=d.y*r,disc=b*b-term;
@@ -8547,8 +8978,8 @@ function planetSky(parent,mars){
  sky.frustumCulled=false;sky.renderOrder=-10000;
  return {data,sky}
 }
-function sightLine(camera,eye,target,field,ground=false){
- camera.fov=field;camera.aspect=canvas.clientWidth/canvas.clientHeight;
+function sightLine(camera,eye,target,field,ground=false,aspect=canvas.clientWidth/canvas.clientHeight){
+ camera.fov=field;camera.aspect=aspect;
  const circle=new T.Spherical().setFromVector3(eye.sub(target));
  circle.radius*=radius;circle.theta+=azimuth;circle.phi+=vertical;circle.makeSafe();
  eye.setFromSpherical(circle).add(target);panCamera(mapPan,eye,target,field);
@@ -8636,21 +9067,23 @@ function flightScene(plan){
  const {sky,data}=planetSky(stage,mars);
  const hull=makeLander(stage,mars),ship=hull.ship;
  const reentry=mars?entryGlow(ship):null;
- const plumes=makePlumes(hull),depot=propellantDepot(stage);
+ const plumes=makePlumes(hull);
  const dust=makeDust(stage,mars),chart=navigationChart(stage,plan);
  const scorch=mesh(stage,new T.CircleGeometry(1,64),new T.MeshBasicMaterial({color:0x0c0906,map:halo,transparent:true,opacity:.79,depthWrite:false}),0,.014,0,false);
  scorch.rotation.x=-PI/2;scorch.scale.set(16,16,1);
  let ground;
  return function render(f){
-  const k=station,p=phase,onMap=showTrack||k==='transfer',earth=f.frame===0&&!onMap;
+  const k=station,p=phase,onMap=showTrack,earth=f.frame===0&&!onMap&&(k!=='transfer'||f.h<54000000);
   const final=k==='landing',approach=k==='descent',low=!onMap&&(final||approach&&f.h<4100);
-  const dock=earth&&(k==='refuel'||k==='dock'||k==='depart'&&f.t<plan.bounds.depart[0]+241||k==='match'&&f.range<3500);
-  const near=dock&&f.range<1600,dayAngle=f.a-plan.track.landing.at(-1).a;
+  const dayAngle=f.a-plan.track.landing.at(-1).a;
   const x=low?(f.a-plan.track.landing.at(-1).a-plan.body.spin*(f.t-plan.bounds.landing[1]))*plan.body.R:0;
   const clearance=low?max(f.h,-.1):0;
   const centre=V(x,low?clearance+plan.baseH:0,0);
   const sunshine=V(-.8,mars?.5:.39,.57).normalize();
-  if(!earth&&!low&&!onMap)sunshine.applyAxisAngle(zSpin,-dayAngle);
+  if(!earth&&!low&&!onMap){
+   const sunAngle=k==='transfer'?plan.track.capture[0].a-plan.track.landing.at(-1).a:dayAngle;
+   sunshine.applyAxisAngle(zSpin,-sunAngle)
+  }
   if(onMap)sunshine.set(-.73,.78,1).normalize();
   const camH=canvas.clientHeight,aspect=canvas.clientWidth/camH;
   cam.aspect=aspect;
@@ -8659,7 +9092,7 @@ function flightScene(plan){
   if(ground)ground.visible=low;
   stage.environment=space.environment;stage.environmentIntensity=low?.36:.76;
   stage.fog=low?new T.FogExp2(mars?0xc69373:0x414047,mars?.000385:.000048):null;
-  ship.visible=!onMap;depot.visible=near;
+  ship.visible=!onMap;
   scorch.visible=low&&clearance<45;scorch.material.opacity=.93*S(40,0,clearance);
   dust(low?f:{h:1e9},f.t-plan.events.contact.t);
   data.chart.value=onMap;
@@ -8671,60 +9104,65 @@ function flightScene(plan){
   }else{
    // Camera directions in the local tangent frame: +X is prograde,
    // +Y is radial and +Z is cross-track. Centre is the ship's mass datum.
-   const pitch=dock?PI*.5:f.pitch;
-   const axis=V(sin(pitch),cos(pitch),0);
-   ship.quaternion.setFromUnitVectors(yAxis,axis);
-   if(!earth&&!mars)ship.rotateY(-.24);
+   // Ascent and descent both use -X prograde. The only transit turnaround
+   // is the slow slew to the braking attitude before arrival.
+   const pitch=k==='transfer'?mix(f.pitch,-PI/2,S(.54,.89,p)):f.pitch;
+   const axis=V(-sin(pitch),cos(pitch),0);
+   ship.quaternion.copy(rotationFor(pitch,0));
+
    if(mars){
-    ship.rotateY(PI);
+
     reentry(f);
     poseFins(ship,approach?1:0,.04,f.leg)
    }
    lunarFeet(ship,f.leg,f.landed?max(0,-f.h):0);
    ship.position.copy(centre).addScaledVector(axis,-20.2);
    plumes(f,mars);
-   const distance=plan.port+max(0,f.range);
-   depot.rotation.set(0,0,PI/2);depot.position.set(distance,0,0);
-   let offset=V(57,32,116),aim=centre.clone().addScaledVector(axis,4);
-   if(dock){
-    const d=min(distance,400),blend=S(380,290,d);
-    aim.x=mix(8,d*.5-4,blend);
-    const width=106+d*.52;
-    offset.set(-width*.31,36+width*.19,width*1.08);
-    if(k==='refuel')offset.set(-39+66*p,32+25*p,144-21*p)
-   }else if(earth){
-    offset.set(-65+42*p,32,109)
-   }else if(k==='capture'||k==='arrival'||k==='lower'){
-    const yaw=(k==='arrival'?-.59+p*1.16:.27);
-    offset.set(113*sin(yaw),k==='capture'?66-24*p:40,113*cos(yaw))
-   }else if(approach){
-    offset.set(61,mars?27+23*p:32+16*p,114);
-   }else if(final){
+   let offset=V(36,30,148),aim=centre.clone().addScaledVector(axis,4.8);
+   const startEye=V(36,30,148),burnEye=V(56,39,122),cruiseEye=V(-20,25,128),nearEye=V(-55,43,110);
+   if(k==='depart')offset.lerp(burnEye,ease(p));
+   if(k==='transfer'){
+    offset.copy(burnEye).lerp(cruiseEye,S(0,.49,p)).lerp(nearEye,S(.49,1,p))
+   }
+   if(k==='capture')offset.copy(nearEye).lerp(V(-46,38,115),ease(p));
+   if(k==='arrival')offset.set(mix(-46,46,ease(p)),38+12*sin(PI*p),115);
+   if(k==='lower')offset.set(mix(46,61,ease(p)),mix(38,37,ease(p)),mix(115,124,ease(p)));
+   if(approach)offset.set(61,37+35*ease(p),124+9*ease(p));
+   if(final){
     const u=S(340,0,f.h);
-    offset.set((mars?-1:1)*(56+14*p),mix(72,1,u),133-10*p);
-    aim.y=centre.y+mix(1,-3,u)
+    offset.set(61+9*ease(p),mix(72,1,u),133-10*ease(p));
+    aim.lerp(V(centre.x,centre.y-3,0),u)
    }
    if(viewIndex===1)offset.set(-100,29,77);
    if(viewIndex===2)offset.set(0,5,145);
    if(viewIndex===3)offset.multiplyScalar(1.86);
    if(viewIndex===4)offset.set(18,138,26);
-   if(viewIndex===5){offset.set(33,15,62);if(dock)aim.x=32.2+min(7,f.range*.5)}
+   if(viewIndex===5){offset.set(33,15,62);}
    if(viewIndex===6){
     aim=ship.position.clone().addScaledVector(axis,1.4);
     offset.copy(axis).multiplyScalar(-23).add(V(0,1.2,19))
    }
-   const widen=max(1,(dock?1.32:.8)/aspect);
+   const widen=mix(max(1,.8/aspect),aspect<1.09?min(2.6,Math.pow(1.09/max(.18,aspect),.73)):1,k==='depart'?1-S(0,.37,p):0);
    const lens=earth?orbCam:cam;
-   sightLine(lens,aim.clone().addScaledVector(offset,widen),aim,38,low);
+   sightLine(lens,aim.clone().addScaledVector(offset,widen),aim,39,low);
    if(earth){
     orbitBody.visible=earthRoute.visible=fragments.visible=cargoGroup.visible=false;
-    biosphere.demo(f.h/1000,false);
+    biosphere.demo(f.h/1000,false,f);
     renderer.render(space,lens);
     renderer.autoClear=false;renderer.clearDepth();
     sunshine.copy(spaceSun.position).normalize();key.intensity=spaceSun.intensity;
    }else{
-    data.altitude.value=f.h+plan.baseH+lens.position.y-centre.y;
-    data.tilt.value=f.a-plan.body.spin*f.t;
+    const inbound=k==='transfer';
+    const distance=inbound?f.range:plan.body.R+f.h+plan.baseH;
+    data.altitude.value=distance-plan.body.R+lens.position.y-centre.y;
+    data.tilt.value=(inbound?plan.track.capture[0].a:f.a)-plan.body.spin*f.t;
+    // Track the incoming limb until the destination fills the lower frame.
+    const horizon=S(plan.body.R*1.23,plan.body.R*4.4,distance);
+    const toBody=V(-.16,-.072,-1).normalize();
+    const down=V(0,-1,0);
+    const slew=new T.Quaternion().setFromUnitVectors(toBody,down);
+    data.lookFrame.value.setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(
+     new T.Quaternion().slerp(slew,horizon)));
     data.solar.value.copy(sunshine);
    }
   }
@@ -8735,10 +9173,11 @@ function flightScene(plan){
   finally{if(earth)renderer.autoClear=true}
  }
 }
-function renderVoyage(){
+function renderVoyage(t,dt){
  const plan=voyage(record);
- if(!deepViews.has(plan))deepViews.set(plan,flightScene(plan));
  const f=plan.sample(station,phase);
+ if(!showTrack&&['raise','tanker','match','dock','refuel','undock','campaign'].includes(station))return formation(plan,f,t,dt);
+ if(!deepViews.has(plan))deepViews.set(plan,flightScene(plan));
  ignition=clamp(f.thrust/9e6);
  deepViews.get(plan)(f)
 }
@@ -8797,7 +9236,7 @@ for(let s of beacons)s.material.opacity=sin(clock*4.77)>.52?.98:.04;
  syncCatchViews();
  groundJet.visible=sJet.visible=bJet.visible=false;
  if(!useCameras())hideDirector();
- if(farView()){renderVoyage()}else if(useCameras()){flightPlayer(t,dt)}
+ if(farView()){renderVoyage(t,dt)}else if(useCameras()){flightPlayer(t,dt)}
  else if(isSpace()){ignition=station==="sep"||station==="lift"?1:0;frameSpace(t)}
  else {
  direct(t,dt);workshopLights(t);
@@ -8827,7 +9266,7 @@ resize();choose(23);setTab(0);
   const [,name,chapter]=start.toLowerCase().match(/^#(moon|mars)(?:[\/-]([a-z]+))?$/)||[];
   if(!name)return;
   const i=historyRecords.findIndex(r=>r.type===(name==='mars'?'mars':'lunar'));
-  choose(i,program(historyRecords[i]).includes(chapter)?chapter:'match',0);
+  choose(i,program(historyRecords[i]).includes(chapter)?chapter:'pad',0);
   setTab(0);play(true)
  }
  addEventListener('hashchange',destinationHash);destinationHash();preparePad();
